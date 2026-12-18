@@ -1,0 +1,8 @@
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+
+# Sample files are compared byte for byte: never convert their line endings.
+/input.txt -text
+/src/test/resources/sample-input.txt -text
+/src/test/resources/sample-expected-output.txt -text

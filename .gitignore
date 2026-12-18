@@ -1,0 +1,12 @@
+.gradle/
+build/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Program output
+/output.txt
+
+# Original assignment files as received
+/Venn - Back-End - *
