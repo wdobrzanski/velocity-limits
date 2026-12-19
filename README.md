@@ -104,9 +104,12 @@ accidental use of local time fails them.
 
 **What if two loads for the same customer arrive at the same time?**
 That cannot happen today, because lines are processed one by one. With concurrent callers, `@Transactional` alone
-would not be enough: both transactions could read the same total and together exceed the limit. I would lock a row per
-customer (`SELECT ... FOR UPDATE`) at the start of the transaction, so that loads for one customer queue up and
-different customers do not block each other. The primary key already prevents duplicates.
+would not be enough: both transactions could read the same total and together exceed the limit. Locking the customer's
+existing loads would not help either, because a customer with no loads yet has nothing to lock. I would lock one row per
+customer at the start of the transaction: add a `customer` row if it is missing (`INSERT ... ON CONFLICT DO NOTHING`),
+then `SELECT ... FOR UPDATE` it. Loads for one customer then queue up, and different customers do not block each other.
+In PostgreSQL, a transaction-level advisory lock on the customer ID does the same without a table. The primary key
+already prevents duplicates.
 
 **What if the application crashes halfway through a file?**
 Run it again. The database is in memory, so the run starts from scratch and produces the full output. With a
