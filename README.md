@@ -79,6 +79,8 @@ declined, duplicate and invalid lines. Accepted loads are logged at debug level
 ## Assumptions
 
 - "3 loads per day" means accepted loads. A declined attempt does not use up one of the three.
+- A declined attempt uses up its load ID: a repeat is ignored even if it would now pass. The sample requires this
+  (customer 562, load 6928: the first attempt is declined, and the second, which would be accepted, gets no response).
 - Reaching a limit exactly is allowed.
 - An invalid line gets no response, because it may not have a usable ID. It does not use up its ID either.
 - All amounts are in dollars.
